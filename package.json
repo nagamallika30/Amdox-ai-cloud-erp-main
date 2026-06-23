@@ -1,0 +1,32 @@
+{
+  "name": "amdox-erp",
+  "version": "4.2.0",
+  "packageManager": "pnpm@11.3.0",
+  "description": "AMDOX ERP Enterprise Suite",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "clean": "turbo run clean"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0"
+  },
+  "onlyBuiltDependencies": [
+    "@apollo/protobufjs",
+    "@nestjs/core",
+    "@prisma/client",
+    "@prisma/engines",
+    "esbuild",
+    "prisma",
+    "sharp",
+    "msgpackr-extract"
+  ],
+  "overrides": {
+    "postcss": "8.5.1"
+  },
+  "resolutions": {
+    "postcss": "8.5.1"
+  }
+}

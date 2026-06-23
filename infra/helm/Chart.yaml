@@ -1,0 +1,6 @@
+apiVersion: v2
+name: amdox-erp
+description: A Helm chart for AMX-ERP-2026-04 Enterprise Suite
+type: application
+version: 1.0.0
+appVersion: "4.2.0"
