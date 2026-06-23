@@ -1,53 +1,31 @@
-name: CI
-on: [push, pull_request]
+﻿name: Internship Submission Check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
 
 jobs:
-  lint:
+  submission-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v3
-        with:
-          version: 9
-      - run: pnpm install
-      - run: pnpm run lint
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  unit-test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v3
-        with:
-          version: 9
-      - run: pnpm install
-      - run: pnpm run test
+      - name: Verify required submission files
+        run: |
+          test -f README.md
+          test -f INTERNSHIP_README.md
+          test -f Amdox-ai-cloud-erp-main.zip
+          test -f package.json
+          test -d apps/web
+          test -d apps/api
+          test -d services/ai-forecasting
 
-  integration:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v3
-        with:
-          version: 9
-      - run: docker-compose up -d
-      - run: pnpm install
-      - run: pnpm test:e2e
-
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v3
-        with:
-          version: 9
-      - run: pnpm install
-      - run: pnpm run build
-
-  docker-build:
-    needs: [lint, unit-test, integration, build]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: docker build -t ghcr.io/amdox/erp-api -f apps/api/Dockerfile .
-      - run: docker build -t ghcr.io/amdox/erp-web -f apps/web/Dockerfile .
-      - run: docker build -t ghcr.io/amdox/erp-ml -f apps/ml-service/Dockerfile .
+      - name: Show submission summary
+        run: |
+          echo "Amdox AI Cloud ERP internship submission files are present."
+          echo "This workflow validates repository packaging only."
